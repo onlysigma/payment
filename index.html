@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Document</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+  --primary: #6C63FF;
+  --primary-dark: #564FD1;
+  --primary-light: #E0DEFF;
+  --primary-extra-light: #F5F4FF;
+  --light-gray: #E2E8F0;
+  --gray: #94A3B8;
+  --dark-gray: #64748B;
+  --white: #FFFFFF;
+  --black: #1E293B;
+  --danger: #FF6584;
+  --success: #42E2B8;
+  --success-dark: #2BC4A3;
+  --warning: #F59E0B;
+  --warning-dark: #DD8E09;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+  --shadow: 0 10px 30px rgba(108, 99, 255, 0.1);
+  --shadow-lg: 0 15px 40px rgba(108, 99, 255, 0.15);
+  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --gradient: linear-gradient(135deg, #6C63FF 0%, #8B85FF 100%);
+  
+  /* Light mode variables */
+  --bg-color: #F8FAFC;
+  --card-color: #FFFFFF;
+  --text-color: #1E293B;
+  --text-light: #64748B;
+  --border-color: #E2E8F0;
+}
+
+
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+body { 
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
+  background-color: var(--bg-color); 
+  color: var(--text-color); 
+  min-height: 100vh; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center;
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.navbar {
+  width: 100%;
+  background-color: var(--card-color);
+  box-shadow: var(--shadow);
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  transition: var(--transition);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--primary);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.logo img {
+  height: 60px;
+  width: 110px;
+  object-fit: contain;
+}
+
+.logo:hover {
+  opacity: 0.9;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  transition: var(--transition);
+  position: relative;
+  padding: 8px 0;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-contact {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.phone-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.phone-link:hover {
+  color: var(--primary);
+}
+
+.whatsapp-nav {
+  background: var(--gradient);
+  color: white;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition);
+  box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+}
+
+.whatsapp-nav:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(108, 99, 255, 0.4);
+}
+
+/* Main Container */
+.main-container {
+  width: 100%;
+  margin-top: 80px;
+  padding: 40px 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.container { 
+  max-width: 1200px; 
+  width: 100%; 
+  background: var(--card-color); 
+  border-radius: var(--radius-lg); 
+  box-shadow: var(--shadow-lg); 
+  padding: 50px; 
+  margin: 20px 0;
+  transition: var(--transition);
+  border: 1px solid var(--border-color);
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Premium Search Section */
+.search-section {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  background: var(--card-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 50px;
+  margin-bottom: 40px;
+  border: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.search-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--gradient);
+}
+
+h2 { 
+  color: var(--primary); 
+  margin-bottom: 32px; 
+  font-size: 32px; 
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+h3 {
+  font-size: 24px;
+  margin-bottom: 24px;
+  color: var(--text-color);
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.input-group { 
+  margin-bottom: 32px; 
+  position: relative;
+}
+
+label { 
+  display: block; 
+  margin-bottom: 12px; 
+  font-weight: 600;
+  color: var(--text-light);
+  font-size: 15px;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray);
+}
+
+input { 
+  width: 100%; 
+  padding: 16px 16px 16px 48px; 
+  border: 1px solid var(--border-color); 
+  border-radius: var(--radius-sm); 
+  font-size: 16px;
+  transition: var(--transition);
+  background-color: var(--card-color);
+  color: var(--text-color);
+  font-family: 'Inter', sans-serif;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.button { 
+  padding: 16px 32px; 
+  border-radius: var(--radius-sm); 
+  font-weight: 600; 
+  cursor: pointer; 
+  text-decoration: none; 
+  display: inline-flex; 
+  align-items: center; 
+  gap: 10px; 
+  width: 100%;
+  border: none; 
+  justify-content: center; 
+  background: var(--gradient); 
+  color: var(--white);
+  font-size: 16px;
+  transition: var(--transition);
+  box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(108, 99, 255, 0.4);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button-secondary {
+  background-color: var(--card-color);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  box-shadow: none;
+}
+
+.button-secondary:hover {
+  background-color: var(--primary-extra-light);
+  box-shadow: 0 4px 10px rgba(108, 99, 255, 0.1);
+}
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.record-box { 
+  margin-top: 40px; 
+  display: none; 
+  animation: fadeIn 0.6s ease-out;
+}
+
+.record-item { 
+  margin-bottom: 20px; 
+  display: flex; 
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px 0;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+.record-label { 
+  font-weight: 600; 
+  min-width: 180px; 
+  color: var(--text-light);
+  font-size: 15px;
+}
+
+.record-value {
+  flex: 1;
+  min-width: 200px;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.status-badge { 
+  padding: 8px 16px; 
+  border-radius: 20px; 
+  font-weight: 600; 
+  font-size: 14px; 
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-badge i {
+  font-size: 14px;
+}
+
+.status-pending { 
+  background-color: rgba(245, 158, 11, 0.1); 
+  color: var(--warning-dark); 
+}
+
+.status-approved { 
+  background-color: rgba(66, 226, 184, 0.1); 
+  color: var(--success-dark); 
+}
+
+.status-rejected { 
+  background-color: rgba(255, 101, 132, 0.1); 
+  color: var(--danger); 
+}
+
+.student-photo { 
+  width: 120px; 
+  height: 120px; 
+  border-radius: 50%; 
+  object-fit: cover; 
+  display: block; 
+  margin: 0 auto 32px; 
+  border: 6px solid var(--primary-light);
+  box-shadow: 0 8px 20px rgba(108, 99, 255, 0.15);
+}
+
+.error { 
+  color: var(--danger); 
+  margin-top: 24px; 
+  padding: 18px; 
+  background-color: rgba(255,101,132,0.08); 
+  border-radius: var(--radius-sm); 
+  display: none; 
+  font-size: 15px;
+  font-weight: 500;
+  border: 1px solid rgba(255, 101, 132, 0.2);
+  animation: fadeIn 0.4s ease-out;
+}
+
+.loading { 
+  display: none; 
+  justify-content: center; 
+  align-items: center; 
+  padding: 30px 0; 
+  flex-direction: column;
+  gap: 20px;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.loading-text {
+  font-weight: 500;
+  color: var(--text-light);
+}
+
+.spinner { 
+  width: 32px; 
+  height: 32px; 
+  border: 4px solid rgba(108,99,255,0.1); 
+  border-top-color: var(--primary); 
+  border-radius: 50%; 
+  animation: spin 1s linear infinite; 
+}
+
+.payment-methods { 
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px dashed var(--border-color);
+}
+
+.payment-methods p {
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: var(--text-light);
+  font-size: 15px;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+  background-color: var(--card-color);
+}
+
+.payment-option:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(108, 99, 255, 0.1);
+}
+
+.payment-option input {
+  width: auto;
+  margin-right: 16px;
+  accent-color: var(--primary);
+}
+
+.payment-icon {
+  margin-right: 16px;
+  color: var(--primary);
+  font-size: 24px;
+  width: 24px;
+  text-align: center;
+}
+
+.payment-label {
+  font-weight: 500;
+  flex: 1;
+  color: var(--text-color);
+}
+
+.payment-details {
+  margin-top: 20px;
+  padding: 24px;
+  background: var(--primary-extra-light);
+  border-radius: var(--radius-sm);
+  display: none;
+  border: 1px solid var(--border-color);
+  animation: fadeIn 0.4s ease-out;
+}
+
+.bank-details {
+  background: var(--card-color);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border-color);
+}
+
+.bank-details h4 {
+  margin-bottom: 16px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+}
+
+.bank-details p {
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-color);
+}
+
+.bank-details strong {
+  min-width: 140px;
+  display: inline-block;
+  color: var(--text-light);
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.qr-container {
+  text-align: center;
+  margin: 24px 0;
+  display: none;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.qr-code {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 16px;
+  background: var(--white);
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.qr-code img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.application-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.application-card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 30px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  background-color: var(--card-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.application-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--gradient);
+}
+
+.application-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(108, 99, 255, 0.15);
+}
+
+.application-card h3 {
+  text-align: center;
+  margin-bottom: 24px;
+  color: var(--primary);
+  position: relative;
+  padding-bottom: 16px;
+}
+
+.application-card h3::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: var(--gradient);
+  border-radius: 3px;
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  background: var(--gradient);
+  color: white;
+  border: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  z-index: 100;
+  transition: var(--transition);
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px) scale(1.05);
+}
+
+.theme-toggle i {
+  font-size: 20px;
+}
+
+.hide-payment-btn {
+  background: var(--danger);
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+.hide-payment-btn:hover {
+  background: #b71c1c;
+}
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: var(--gradient);
+  color: white;
+  border: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(108, 99, 255, 0.3);
+  z-index: 100;
+  transition: var(--transition);
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-3px) scale(1.1);
+  box-shadow: 0 15px 40px rgba(108, 99, 255, 0.4);
+}
+
+.payment-steps {
+  margin-top: 24px;
+  padding: 24px;
+  background: var(--primary-extra-light);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  animation: fadeIn 0.6s ease-out;
+}
+
+.payment-steps h5 {
+  margin-bottom: 16px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+}
+
+.payment-steps ol {
+  padding-left: 24px;
+}
+
+.payment-steps li {
+  margin-bottom: 12px;
+  line-height: 1.6;
+  color: var(--text-color);
+}
+
+.psid-box {
+  background: var(--primary-light);
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  margin: 16px 0;
+  text-align: center;
+  font-weight: 600;
+  color: var(--primary-dark);
+  border: 1px dashed var(--primary);
+  transition: all 0.3s ease;
+  display: none;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.copy-btn {
+  background: var(--gradient);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  margin-top: 12px;
+  font-size: 14px;
+  transition: var(--transition);
+  box-shadow: 0 4px 10px rgba(108, 99, 255, 0.2);
+}
+
+.copy-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 15px rgba(108, 99, 255, 0.3);
+}
+
+.psid-toggle {
+  background: transparent;
+  border: none;
+  color: var(--primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  margin-top: 12px;
+  font-size: 15px;
+  transition: var(--transition);
+}
+
+.psid-toggle:hover {
+  color: var(--primary-dark);
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Status ribbon */
+.status-ribbon {
+  position: absolute;
+  top: 15px;
+  right: -15px;
+  padding: 8px 24px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 14px;
+  color: white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  z-index: 1;
+  transform: rotate(45deg);
+  right: -30px;
+  width: 120px;
+  text-align: center;
+}
+
+.status-ribbon.paid {
+  background-color: var(--success);
+}
+
+.status-ribbon.pending {
+  background-color: var(--warning);
+}
+
+.status-ribbon.rejected {
+  background-color: var(--danger);
+}
+
+/* Tooltip */
+.tooltip {
+  position: relative;
+  display: inline-block;
+  margin-left: 8px;
+  color: var(--gray);
+  cursor: pointer;
+}
+
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: 200px;
+  background-color: var(--card-color);
+  color: var(--text-color);
+  text-align: center;
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  font-weight: normal;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .container {
+    padding: 40px;
+  }
+  
+  .search-section {
+    padding: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 16px 5%;
+    flex-direction: row;
+    gap: 0;
+  }
+  
+  .nav-links {
+    display: none;
+  }
+  
+  .application-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .container {
+    padding: 32px;
+    border-radius: var(--radius);
+  }
+  
+  .search-section {
+    padding: 32px;
+    border-radius: var(--radius);
+  }
+  
+  h2 {
+    font-size: 28px;
+  }
+  
+  .theme-toggle, .whatsapp-float {
+    width: 44px;
+    height: 44px;
+  }
+  
+  .whatsapp-float {
+    bottom: 20px;
+    right: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .container {
+    padding: 24px;
+  }
+  
+  .search-section {
+    padding: 24px;
+  }
+  
+  h2 {
+    font-size: 24px;
+  }
+  
+  .record-item {
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .record-label {
+    min-width: 100%;
+  }
+}
+</style>
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+
+<nav class="navbar">
+  <a href="#" class="logo">
+    <img src="data:image/png;base64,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" alt="Logo">
+  </a>
+  <div class="nav-links">
+    <a href="#"><i class="fas fa-home"></i> Home</a>
+    <a href="#"><i class="fas fa-book-open"></i> Courses</a>
+    <a href="#"><i class="fas fa-info-circle"></i> About</a>
+    <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+  </div>
+  <div class="nav-contact">
+    <a href="https://wa.me/923010809852" class="whatsapp-nav" target="_blank">
+      <i class="fab fa-whatsapp"></i> WhatsApp Help
+    </a>
+  </div>
+</nav>
+
+
+
+<a href="https://wa.me/923010809852" class="whatsapp-float" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<div class="main-container">
+ 
+  <div class="search-section">
+    <h2>Application Status Portal</h2>
+    <div class="input-group">
+      <label for="cnic">
+        <i class="fas fa-id-card"></i> CNIC Number
+        <span class="tooltip">
+          <i class="fas fa-info-circle"></i>
+          <span class="tooltiptext">Enter your 13-digit CNIC without dashes (e.g., 4220112345678)</span>
+        </span>
+      </label>
+      <div class="input-wrapper">
+        <i class="fas fa-id-card input-icon"></i>
+        <input type="text" id="cnic" placeholder="Enter 13-digit CNIC or 3-4 digits for testing" inputmode="numeric" maxlength="13">
+      </div>
+    </div>
+    <div class="button-group">
+      <button onclick="checkRecord()" class="button">
+        <i class="fas fa-search"></i> Check Application Status
+      </button>
+    </div>
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <div class="loading-text">Fetching your application details...</div>
+    </div>
+    <div id="error" class="error">
+      <i class="fas fa-exclamation-circle"></i> <span id="error-message"></span>
+    </div>
+  </div>
+
+  <div class="container" id="resultsContainer" style="display: none;">
+    <h2>Application Details</h2>
+    <div id="result" class="record-box"></div>
+  </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const supabaseUrl = 'https://xzypzkjqjcabioedvmzr.supabase.co'; 
+const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh6eXB6a2pxamNhYmlvZWR2bXpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTMxOTYzOTcsImV4cCI6MjA2ODc3MjM5N30.5Ic571hDQ8iYDfnKg9WCxLTX7VUoLwXxQ967PrRYYW4'; 
+const client = supabase.createClient(supabaseUrl, supabaseKey);
+// PSOID Generation
+function generatePSOID() {
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  let result = '';
+  for (let i = 0; i < 10; i++) {
+    result += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  return result;
+}
+
+// Fake bank accounts data with PSOID and detailed instructions
+const bankAccounts = {
+  easypaisa: {
+    name: "EasyPaisa Mobile Account",
+    accountNumber: "0312 3456789",
+    accountName: "EDUCATION FEE COLLECTION",
+    instructions: [
+      "Open EasyPaisa mobile app or visit an EasyPaisa shop",
+      "Select 'Send Money' option",
+      "Enter our mobile number: 0312 3456789",
+      "Enter the exact amount as shown",
+      "Enter the PSOID in the reference/message field",
+      "Complete the transaction and save the receipt"
+    ],
+    note: "Make sure to enter the PSOID exactly as shown in the reference field."
+  },
+  jazzcash: {
+    name: "JazzCash Wallet",
+    accountNumber: "0345 6789012",
+    accountName: "EDUCATION FEE COLLECTION",
+    instructions: [
+      "Open JazzCash app or visit a JazzCash agent",
+      "Select 'Send Money' option",
+      "Enter our mobile number: 0345 6789012",
+      "Enter the exact amount as shown",
+      "Enter the PSOID in the reference/message field",
+      "Complete the transaction and save the receipt"
+    ],
+    note: "The PSOID must be entered correctly for payment verification."
+  },
+  bank: {
+    name: "Bank AlFalah Limited",
+    accountNumber: "1234 5678 9012 3456",
+    accountName: "EDUCATION FEE COLLECTION",
+    iban: "PK36ALFH1234567890123456",
+    branch: "Main Branch, Karachi",
+    instructions: [
+      "Visit your bank branch, ATM or use online banking",
+      "Select 'Funds Transfer' option",
+      "Enter our account details as shown",
+      "Enter the exact amount as shown",
+      "Enter the PSOID in the reference/message field",
+      "Complete the transaction and save the receipt"
+    ],
+    note: "For online transfers, use the PSOID as the payment reference."
+  }
+};
+
+// Existing function to handle record display and payment method selection
+async function checkRecord() {
+  const cnic = document.getElementById('cnic').value.trim();
+  const resultBox = document.getElementById('result');
+  const errorBox = document.getElementById('error');
+  const loading = document.getElementById('loading');
+  const resultsContainer = document.getElementById('resultsContainer');
+
+  resultBox.style.display = 'none';
+  errorBox.style.display = 'none';
+  errorBox.textContent = '';
+  loading.style.display = 'flex';
+  resultsContainer.style.display = 'none';
+
+  if (!cnic) {
+    errorBox.textContent = 'Please enter your CNIC.';
+    errorBox.style.display = 'block';
+    loading.style.display = 'none';
+    return;
+  }
+
+  // Basic CNIC validation (13 digits or 3-8 digits for testing)
+  if (!/^\d{13}$/.test(cnic) && !/^\d{3,8}$/.test(cnic)) {
+    errorBox.textContent = 'Please enter either: \n- A valid 13-digit CNIC (without dashes) \n- Or 3-8 digits for testing';
+    errorBox.style.display = 'block';
+    loading.style.display = 'none';
+    return;
+  }
+
+  try {
+    const { data, error } = await client.from('students').select('*').eq('cnic', cnic);
+    loading.style.display = 'none';
+
+    if (error || !data || data.length === 0) throw new Error('No record found with this CNIC. Please check your CNIC or contact support.');
+
+    let htmlContent = '<div class="application-grid">';
+    data.forEach((record, index) => {
+      const profileImageUrl = record.profile_image || 'https://via.placeholder.com/100?text=No+Image';
+      const paymentStatus = record.payment_status || 'unpaid';
+      const statusClass = paymentStatus === 'paid' ? 'status-approved' : 
+                         paymentStatus === 'rejected' ? 'status-rejected' : 'status-pending';
+      const psoid = generatePSOID();
+
+      htmlContent += `
+        <div class="application-card">
+          <div class="status-ribbon ${paymentStatus}">${paymentStatus.toUpperCase()}</div>
+          <h3>Application Details ${data.length > 1 ? `#${index + 1}` : ''}</h3>
+          <img src="${profileImageUrl}" alt="Profile Photo" class="student-photo" />
+          
+          <div class="record-item">
+            <span class="record-label">Full Name:</span>
+            <span class="record-value">${record.name || 'Not provided'}</span>
+          </div>
+          <div class="record-item">
+            <span class="record-label">Branch:</span>
+            <span class="record-value">${record.branch || 'Not provided'}</span>
+          </div>
+          <div class="record-item">
+            <span class="record-label">Phone:</span>
+            <span class="record-value">${record.phone || 'Not provided'}</span>
+          </div>
+          <div class="record-item">
+            <span class="record-label">Course:</span>
+            <span class="record-value">${record.course || 'Not provided'}</span>
+          </div>
+          <div class="record-item">
+            <span class="record-label">Applied On:</span>
+            <span class="record-value">${new Date(record.created_at).toLocaleString()}</span>
+          </div>
+          <div class="record-item">
+            <span class="record-label">Status:</span>
+            <span class="record-value">
+              <span class="status-badge ${statusClass}">${paymentStatus.toUpperCase()}</span>
+            </span>
+          </div>
+
+          ${paymentStatus === 'unpaid' ? `
+          <div class="payment-methods">
+            <p>Select your payment method:</p>
+            
+            <label class="payment-option">
+              <input type="radio" name="payment-${index}" value="easypaisa">
+              <i class="fas fa-mobile-alt payment-icon"></i>
+              <span class="payment-label">EasyPaisa Mobile Account</span>
+            </label>
+            
+            <label class="payment-option">
+              <input type="radio" name="payment-${index}" value="jazzcash">
+              <i class="fas fa-wallet payment-icon"></i>
+              <span class="payment-label">JazzCash Wallet</span>
+            </label>
+            
+            <label class="payment-option">
+              <input type="radio" name="payment-${index}" value="bank">
+              <i class="fas fa-university payment-icon"></i>
+              <span class="payment-label">Bank Transfer (AlFalah, etc.)</span>
+            </label>
+            
+            <div id="payment-details-${index}" class="payment-details" style="display:none;">
+              <div class="bank-details">
+                <h4><i class="fas fa-landmark"></i> Payment Details</h4>
+                <p>Please select a payment method above</p>
+              </div>
+              
+              <div class="payment-steps" id="payment-steps-${index}" style="display:none;">
+                <h5><i class="fas fa-list-ol"></i> Payment Instructions</h5>
+                <ol id="instructions-${index}"></ol>
+                <p><i class="fas fa-exclamation-circle"></i> <span id="note-${index}"></span></p>
+              </div>
+              
+              <button class="psid-toggle" onclick="togglePsidDisplay('psid-${index}')">
+                <i class="fas fa-eye"></i> Show Payment Reference (PSOID)
+              </button>
+              
+              <div class="psid-box" id="psid-${index}">
+                <div>Your Payment Reference (PSOID)</div>
+                <div style="font-size: 18px; margin: 8px 0;">${psoid}</div>
+                <button class="copy-btn" onclick="copyToClipboard('${psoid}')">
+                  <i class="fas fa-copy"></i> Copy PSOID
+                </button>
+              </div>
+            </div>
+          </div>` : ''}
+        </div>
+      `;
+    });
+    htmlContent += '</div>';
+
+    resultBox.innerHTML = htmlContent;
+    resultBox.style.display = 'block';
+    resultsContainer.style.display = 'block';
+
+   // Add event listeners for radio buttons to handle payment method selection
+data.forEach((_, index) => {
+  const radios = document.querySelectorAll(`input[name="payment-${index}"]`);
+  const paymentDetails = document.getElementById(`payment-details-${index}`);
+  const paymentSteps = document.getElementById(`payment-steps-${index}`);
+  const instructions = document.getElementById(`instructions-${index}`);
+  const note = document.getElementById(`note-${index}`);
+  
+  // Check if the elements exist before trying to modify them
+  if (paymentDetails) {
+    paymentDetails.style.display = 'none';  // Hide payment details initially
+  }
+
+  radios.forEach(radio => {
+  radio.addEventListener('change', () => {
+    const method = radio.value;
+
+    if (paymentDetails && bankAccounts[method]) {
+      const bankDetails = paymentDetails.querySelector('.bank-details');
+      
+      if (bankDetails) {
+        bankDetails.innerHTML = `
+          <h4><i class="fas fa-landmark"></i> ${bankAccounts[method].name}</h4>
+          <p><strong>Account Name:</strong> ${bankAccounts[method].accountName}</p>
+          <p><strong>Account Number:</strong> ${bankAccounts[method].accountNumber}</p>
+          ${bankAccounts[method].iban ? `<p><strong>IBAN:</strong> ${bankAccounts[method].iban}</p>` : ''}
+          ${bankAccounts[method].branch ? `<p><strong>Branch:</strong> ${bankAccounts[method].branch}</p>` : ''}
+        `;
+      }
+
+      // Update instructions
+      if (instructions) {
+        instructions.innerHTML = '';
+        bankAccounts[method].instructions.forEach(step => {
+          instructions.innerHTML += `<li>${step}</li>`;
+        });
+      }
+
+      // Update note
+      if (note) {
+        note.textContent = bankAccounts[method].note;
+      }
+
+      // Show details
+      if (paymentDetails && paymentSteps) {
+        paymentDetails.style.display = 'block';
+        paymentSteps.style.display = 'block';
+      }
+
+      // --- Hide button add/update ---
+      let hideBtn = document.getElementById(`hide-btn-${index}`);
+      if (!hideBtn) {
+        hideBtn = document.createElement("button");
+        hideBtn.id = `hide-btn-${index}`;
+        hideBtn.className = "hide-payment-btn";
+        hideBtn.innerHTML = '<i class="fas fa-times"></i> Hide Payment Details';
+        hideBtn.style.marginTop = "10px";
+        hideBtn.onclick = () => {
+          paymentDetails.style.display = "none";
+          // Radio selection bhi unselect kar do
+          radios.forEach(r => r.checked = false);
+        };
+        paymentDetails.appendChild(hideBtn);
+      }
+    }
+  });
+});
+    });
+    
+    
+  } catch (error) {
+    errorBox.textContent = error.message;
+    errorBox.style.display = 'block';
+    resultBox.style.display = 'none';
+    loading.style.display = 'none';
+  }
+}
+
+
+function togglePsidDisplay(psidId) {
+  const psidBox = document.getElementById(psidId);
+  const toggleBtn = psidBox.previousElementSibling;
+
+  // Check if PSOID box is currently visible
+  if (psidBox.style.display === 'none') {
+    psidBox.style.display = 'block';
+    toggleBtn.innerHTML = '<i class="fas fa-eye-slash"></i> Hide Payment Reference (PSOID)';
+  } else {
+    psidBox.style.display = 'none';
+    toggleBtn.innerHTML = '<i class="fas fa-eye"></i> Show Payment Reference (PSOID)';
+  }
+}
+
+function copyToClipboard(text) {
+  navigator.clipboard.writeText(text).then(() => {
+    showAlert('PSOID copied to clipboard!', 'success');
+  }).catch(err => {
+    showAlert('Failed to copy PSOID', 'error');
+  });
+}
+
+function showAlert(message, type = 'error') {
+  const alertBox = document.createElement('div');
+  alertBox.className = `alert-${type}`;
+  alertBox.style.position = 'fixed';
+  alertBox.style.bottom = '20px';
+  alertBox.style.right = '20px';
+  alertBox.style.padding = '16px 24px';
+  alertBox.style.borderRadius = 'var(--radius-sm)';
+  alertBox.style.background = type === 'error' ? 'var(--danger)' : 'var(--success)';
+  alertBox.style.color = 'white';
+  alertBox.style.boxShadow = 'var(--shadow)';
+  alertBox.style.zIndex = '1000';
+  alertBox.style.display = 'flex';
+  alertBox.style.alignItems = 'center';
+  alertBox.style.gap = '10px';
+  alertBox.style.animation = 'fadeIn 0.3s ease';
+  
+  const icon = type === 'error' ? 'fas fa-exclamation-circle' : 'fas fa-check-circle';
+  alertBox.innerHTML = `<i class="${icon}"></i> ${message}`;
+  
+  document.body.appendChild(alertBox);
+  
+  setTimeout(() => {
+    alertBox.style.animation = 'fadeOut 0.3s ease';
+    setTimeout(() => alertBox.remove(), 300);
+  }, 5000);
+}
+
+// Add some animations
+const style = document.createElement('style');
+style.textContent = `
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeOut {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(20px); }
+  }
+`;
+document.head.appendChild(style);
+</script>
+</body>
+</html>
